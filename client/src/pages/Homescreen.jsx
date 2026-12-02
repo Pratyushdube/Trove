@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   CalendarClock,
@@ -21,6 +21,12 @@ export function Homescreen() {
     useTrove();
 
   const [selectedTile, setSelectedTile] = useState(null); // { type: 'rule' | 'vault', data }
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   if (loadingDashboard || !dashboard) {
     return (
@@ -51,10 +57,16 @@ export function Homescreen() {
   const totals = budgetSummary?.totals || {};
   const alloc = budgetSummary?.allocations || {};
 
-  const todayFormatted = new Date().toLocaleDateString('en-IN', {
+  const todayFormatted = now.toLocaleDateString('en-IN', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
+  });
+
+  const timeFormatted = now.toLocaleTimeString('en-IN', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
   });
 
   const nextEvent = upcomingEvents[0];
@@ -86,10 +98,10 @@ export function Homescreen() {
       <section className="text-center max-w-2xl mx-auto pt-2 pb-1 space-y-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-            {todayFormatted}
+            {todayFormatted} · <span className="font-mono-num">{timeFormatted}</span>
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">
-            {getGreeting()}
+            {getGreeting(now)}
           </h1>
         </div>
 
