@@ -1,0 +1,9 @@
+{
+  "name": "Trove — Personal Vault",
+  "short_name": "Trove",
+  "description": "Personal vault for finance rules, wishlist budgeting, career docs, countdowns, and sales intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1115",
+  "theme_color": "#E5A93C"
+}
